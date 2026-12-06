@@ -2,6 +2,8 @@
 
 We welcome contributions to this project. Please read the following guidelines.
 
+For local setup, repository layout, and test commands, see the development guide in [English](docs/en/development.md), [Bahasa Indonesia](docs/id/development.md), or [简体中文](docs/zh-CN/development.md).
+
 ## Issues
 
 If you find a bug or have a feature request, please open an issue on [GitHub](https://github.com/TobyG74/tiktok-api-dl/issues)
@@ -92,4 +94,4 @@ Please read our [Code of Conduct](https://github.com/TobyG74/tiktok-api-dl/blob/
 
 ## License
 
-By contributing to tiktok-api-dl, you agree that your contributions will be licensed under its MIT license.
+By contributing to tiktok-api-dl, you agree to license your contributions under the terms in [LICENSE](LICENSE).
