@@ -1,4 +1,4 @@
-import { errorMessage } from "../../tiktok/shared/errors"
+import { ERROR_MESSAGES, errorMessage } from "../../tiktok/shared/errors"
 import type { Command } from "commander"
 import { Logger } from "../logger"
 import Tiktok from "../../tiktok/index"
@@ -38,6 +38,50 @@ export const registerUsersCommands = (program: Command, getRequestCookie: () => 
           Logger.error(`Error: ${results.message}`)
           process.exitCode = 1
         }
+      } catch (error) {
+        Logger.error(`Error: ${errorMessage(error)}`)
+        process.exitCode = 1
+      }
+    })
+
+  program
+    .command("getuserliked")
+    .description("Get liked videos from a TikTok user (requires cookie)")
+    .argument("<username>", "TikTok username")
+    .option("-l, --limit <number>", "Limit of liked posts", "5")
+    .option("-c, --cookie <cookie>", "TikTok session cookie")
+    .option("--proxy <proxy>", "Proxy URL (http/https/socks)")
+    .action(async (username: string, options: { limit: string; cookie?: string; proxy?: string }) => {
+      try {
+        const postLimit = Number(options.limit)
+        if (!Number.isSafeInteger(postLimit) || postLimit <= 0) {
+          throw new Error("--limit must be a positive integer")
+        }
+
+        const cookie = options.cookie ?? getRequestCookie()
+        if (!cookie) throw new Error(ERROR_MESSAGES.COOKIE_REQUIRED)
+
+        const { status, result, message } = await Tiktok.GetUserLiked(username, {
+          cookie,
+          postLimit,
+          proxy: options.proxy
+        })
+        if (status !== "success" || !result) {
+          throw new Error(message ?? "Failed to fetch liked videos")
+        }
+
+        for (const [index, post] of result.entries()) {
+          Logger.info(`---- LIKED POST ${index + 1} ----`)
+          Logger.result(`Post ID: ${post.id}`, chalk.green)
+          Logger.result(`Description: ${post.desc}`, chalk.yellow)
+          Logger.info("---- STATISTICS ----")
+          Logger.result(`Likes: ${post.stats.diggCount ?? "N/A"}`, chalk.yellow)
+          Logger.result(`Favorites: ${post.stats.collectCount ?? "N/A"}`, chalk.yellow)
+          Logger.result(`Views: ${post.stats.playCount ?? "N/A"}`, chalk.yellow)
+          Logger.result(`Shares: ${post.stats.shareCount ?? "N/A"}`, chalk.yellow)
+          Logger.result(`Comments: ${post.stats.commentCount ?? "N/A"}`, chalk.yellow)
+        }
+        Logger.info(`Total liked posts: ${result.length}`)
       } catch (error) {
         Logger.error(`Error: ${errorMessage(error)}`)
         process.exitCode = 1
