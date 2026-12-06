@@ -1,15 +1,22 @@
 {
   "name": "@tobyg74/tiktok-api-dl",
   "version": "1.3.8",
-  "description": "Scraper for downloading media in the form of videos, images and audio from Tiktok. Also for stalking Tiktok Users, getting user posts, likes, comments, followers and following.",
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
+  "description": "Node.js API and CLI for TikTok media, search, profiles, feeds, comments, playlists, collections and music.",
+  "main": "dist/tiktok/index.js",
+  "types": "dist/tiktok/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
     "build": "tsc",
-    "cli": "[ -d ./lib ] || npm run build && ts-node lib/cli/index.js"
+    "cli": "npm run build && node dist/cli/index.js",
+    "prepack": "npm run build"
   },
   "bin": {
-    "tiktokdl": "./lib/cli/index.js"
+    "tiktokdl": "./dist/cli/index.js"
   },
   "repository": {
     "type": "git",
@@ -34,28 +41,19 @@
   "homepage": "https://github.com/TobyG74/tiktok-api-dl#readme",
   "dependencies": {
     "async-retry": "^1.3.3",
-    "axios": "^1.3.4",
     "chalk": "^4.1.2",
     "cheerio": "^1.0.0-rc.12",
     "commander": "^11.0.0",
-    "crypto-js": "^4.2.0",
-    "https-proxy-agent": "^7.0.5",
-    "jsdom": "^26.0.0",
-    "node-fetch": "^2.7.0",
+    "playwright": "^1.62.1",
     "qs": "^6.12.0",
-    "socks-proxy-agent": "^8.0.4",
-    "ts-node": "^10.9.2",
-    "undici": "^8.1.0",
-    "uuid": "^10.0.0"
+    "undici": "^8.1.0"
   },
   "devDependencies": {
     "@types/async-retry": "^1.4.9",
     "@types/cheerio": "^0.22.31",
     "@types/node": "^18.15.11",
     "@types/qs": "^6.9.17",
+    "ts-node": "^10.9.2",
     "typescript": "^5.0.3"
-  },
-  "peerDependencies": {
-    "canvas": "^3.1.2"
   }
 }
