@@ -26,6 +26,7 @@ Angka dalam tanda kurung menunjukkan nilai bawaan. Jalankan `tiktokdl <command> 
 | `search live <keyword>` | Cari siaran langsung. Memerlukan cookie | `--page` (1), `--proxy` |
 | `stalk <username>` | Baca profil pengguna | `--proxy` |
 | `getuserposts <username>` | Tampilkan postingan pengguna | `--limit` (5), `--cookie`, `--proxy` |
+| `getuserliked <username>` | Tampilkan video yang disukai. Memerlukan cookie | `--limit` (5), `--cookie`, `--proxy` |
 | `getuserreposts <username>` | Tampilkan postingan yang dibagikan ulang | `--limit` (5), `--cookie`, `--proxy` |
 | `getvideocomments <videoUrl>` | Baca komentar video | `--limit` (10), `--proxy` |
 | `collection <idOrUrl>` | Tampilkan item dalam koleksi | `--page` (1), `--count` (5), `--proxy` |
@@ -41,8 +42,6 @@ Angka dalam tanda kurung menunjukkan nilai bawaan. Jalankan `tiktokdl <command> 
 
 Pada perintah yang mendukungnya, `--raw` mencetak `result` dari library sebagai JSON. Pesan progres dapat muncul bersama JSON. Perintah unduh memakai `--proxy` untuk request metadata. Transfer file mengakses URL media secara langsung.
 
-Gunakan `GetUserLiked` melalui API Node.js untuk mengambil video yang disukai. [Referensi API](api.md).
-
 ## Cookie sesi
 
 1. Masuk ke TikTok di browser.
@@ -54,17 +53,18 @@ tiktokdl cookie set "name=value; other=value"
 tiktokdl cookie delete
 ```
 
-`cookie set` menyimpan nilai ke `~/.tiktok-api/cookies.json`. CLI memakai `TIKTOK_COOKIE` jika variabel itu disetel, dan membaca cookie tersimpan jika tidak. `getuserposts` dan `getuserreposts` dapat memakai nilai pengganti lewat `--cookie`. `cookie get` menampilkan nilai tersimpan sebagai teks. Jauhkan cookie asli dari log, tangkapan layar, dan riwayat terminal yang dibagikan. `cookie delete` menghapus nilai tersimpan. Hapus juga variabel `TIKTOK_COOKIE` jika sebelumnya disetel.
+`cookie set` menyimpan nilai ke `~/.tiktok-api/cookies.json`. CLI memakai `TIKTOK_COOKIE` jika variabel itu disetel, dan membaca cookie tersimpan jika tidak. `getuserposts`, `getuserliked`, dan `getuserreposts` dapat memakai nilai pengganti lewat `--cookie`. `cookie get` menampilkan nilai tersimpan sebagai teks. Jauhkan cookie asli dari log, tangkapan layar, dan riwayat terminal yang dibagikan. `cookie delete` menghapus nilai tersimpan. Hapus juga variabel `TIKTOK_COOKIE` jika sebelumnya disetel.
 
 ## Contoh
 
-Ganti `USERNAME` dan `VIDEO_ID` dengan bagian dari URL video TikTok. Atur cookie sebelum menjalankan `downloadmusic` atau `search`.
+Ganti `USERNAME` dan `VIDEO_ID` dengan bagian dari URL video TikTok. Atur cookie sebelum menjalankan `downloadmusic`, `getuserliked`, atau `search`.
 
 ```bash
 tiktokdl download "https://www.tiktok.com/@USERNAME/video/VIDEO_ID" --output ./downloads
 tiktokdl downloadmusic 6771810675950880769 --output ./downloads
 tiktokdl search video "call of duty" --page 2
 tiktokdl getuserposts tobz2k19 --limit 3
+tiktokdl getuserliked tobz2k19 --limit 3
 tiktokdl playlist 7511644672511626004 --page 2 --count 5
 tiktokdl getmusicvideos 6771810675950880769 --count 5 --raw
 tiktokdl trending --creators

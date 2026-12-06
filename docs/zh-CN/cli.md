@@ -26,6 +26,7 @@ tiktokdl search video --help
 | `search live <keyword>` | 搜索直播。需要 Cookie | `--page` (1), `--proxy` |
 | `stalk <username>` | 查询用户资料 | `--proxy` |
 | `getuserposts <username>` | 列出用户发布的内容 | `--limit` (5), `--cookie`, `--proxy` |
+| `getuserliked <username>` | 列出用户点赞的视频。需要 Cookie | `--limit` (5), `--cookie`, `--proxy` |
 | `getuserreposts <username>` | 列出用户转发的内容 | `--limit` (5), `--cookie`, `--proxy` |
 | `getvideocomments <videoUrl>` | 读取视频评论 | `--limit` (10), `--proxy` |
 | `collection <idOrUrl>` | 列出合集中的条目 | `--page` (1), `--count` (5), `--proxy` |
@@ -41,8 +42,6 @@ tiktokdl search video --help
 
 支持 `--raw` 的命令会将库返回的 `result` 输出为 JSON。输出中也可能包含进度信息。下载命令的 `--proxy` 用于请求元数据，文件传输直接访问媒体网址。
 
-可通过 Node.js API 的 `GetUserLiked` 查询用户点赞的视频。[API 参考](api.md)。
-
 ## 会话 Cookie
 
 1. 在浏览器中登录 TikTok。
@@ -54,17 +53,18 @@ tiktokdl cookie set "name=value; other=value"
 tiktokdl cookie delete
 ```
 
-`cookie set` 将值写入 `~/.tiktok-api/cookies.json`。设置了 `TIKTOK_COOKIE` 时，CLI 优先读取该变量，否则读取本地文件。`getuserposts` 和 `getuserreposts` 可用 `--cookie` 覆盖这两种来源。`cookie get` 会以明文打印保存的值。避免在共享的日志、截图或命令历史中公开真实 Cookie。`cookie delete` 只清除本地保存的值。如已设置 `TIKTOK_COOKIE`，请另行清除。
+`cookie set` 将值写入 `~/.tiktok-api/cookies.json`。设置了 `TIKTOK_COOKIE` 时，CLI 优先读取该变量，否则读取本地文件。`getuserposts`、`getuserliked` 和 `getuserreposts` 可用 `--cookie` 覆盖这两种来源。`cookie get` 会以明文打印保存的值。避免在共享的日志、截图或命令历史中公开真实 Cookie。`cookie delete` 只清除本地保存的值。如已设置 `TIKTOK_COOKIE`，请另行清除。
 
 ## 示例
 
-将 `USERNAME` 和 `VIDEO_ID` 替换为真实 TikTok 视频网址中的对应部分。运行 `downloadmusic` 或 `search` 前先设置 Cookie。
+将 `USERNAME` 和 `VIDEO_ID` 替换为真实 TikTok 视频网址中的对应部分。运行 `downloadmusic`、`getuserliked` 或 `search` 前先设置 Cookie。
 
 ```bash
 tiktokdl download "https://www.tiktok.com/@USERNAME/video/VIDEO_ID" --output ./downloads
 tiktokdl downloadmusic 6771810675950880769 --output ./downloads
 tiktokdl search video "call of duty" --page 2
 tiktokdl getuserposts tobz2k19 --limit 3
+tiktokdl getuserliked tobz2k19 --limit 3
 tiktokdl playlist 7511644672511626004 --page 2 --count 5
 tiktokdl getmusicvideos 6771810675950880769 --count 5 --raw
 tiktokdl trending --creators

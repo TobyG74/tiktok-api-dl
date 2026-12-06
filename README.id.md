@@ -11,25 +11,18 @@ Library Node.js dan alat CLI untuk TikTok. Ambil tautan media, cari pengguna, vi
 | Satu postingan video atau foto | `Downloader` | `download` |
 | Profil pengguna | `StalkUser` | `stalk` |
 | Postingan pengguna | `GetUserPosts` | `getuserposts` |
-| Video yang disukai pengguna | `GetUserLiked` | Tidak tersedia |
+| Video yang disukai pengguna | `GetUserLiked` | `getuserliked` |
 | Postingan yang dibagikan ulang | `GetUserReposts` | `getuserreposts` |
 | Isi playlist berdasarkan ID atau URL | `Playlist` | `playlist` |
 | Isi koleksi berdasarkan ID atau URL | `Collection` | `collection` |
-| Komentar video beserta balasan | `GetVideoComments` | `getvideocomments` |
+| Komentar video | `GetVideoComments` | `getvideocomments` |
 | Detail musik | `GetMusicDetail` | `getmusicdetail` |
 | Video yang memakai suatu musik | `GetVideosByMusicId` | `getmusicvideos` |
 | Pencarian akun dan video dengan kata kunci | `Search` | `search user` / `search video` |
 | Pencarian siaran langsung dengan kata kunci | `Search` | `search live` |
-| Konten dan kreator yang sedang tren | `Trending` / `TrendingCreators` | `trending` |
-| Daftar playlist milik pengguna | Tidak tersedia | Tidak tersedia |
-| Daftar pengikut dan akun yang diikuti | Tidak tersedia | Tidak tersedia |
-| Rekomendasi postingan terkait | Tidak tersedia | Tidak tersedia |
-| Detail tagar dan postingan di dalamnya | Tidak tersedia | Tidak tersedia |
-| Pencarian ruang live berdasarkan ID atau tautan siaran | Tidak tersedia | Tidak tersedia |
-| Status banyak ruang live dan peringkat penonton live | Tidak tersedia | Tidak tersedia |
-| Konten Douyin | Tidak tersedia | Tidak tersedia |
+| Konten dan kreator yang sedang tren | `Trending` / `TrendingCreators` | `trending` / `trending --creators` |
 
-CLI juga dapat menyimpan audio dari halaman musik dengan `downloadmusic`. Pencarian melalui API atau CLI, akses video yang disukai melalui API, dan unduhan musik melalui CLI memerlukan cookie sesi.
+`GetVideoComments` menyertakan balasan jika TikTok mengirimkannya bersama komentar. Gunakan `downloadmusic` untuk menyimpan audio dari halaman musik.
 
 ## Instalasi
 
@@ -73,7 +66,7 @@ tiktokdl --help
 tiktokdl getmusicdetail 6771810675950880769
 ```
 
-Pencarian dan `downloadmusic` memerlukan cookie sesi TikTok. [Cara mengatur cookie](docs/id/cli.md#cookie-sesi).
+Pencarian, `getuserliked`, dan `downloadmusic` memerlukan cookie sesi TikTok. [Cara mengatur cookie](docs/id/cli.md#cookie-sesi).
 
 ## Dokumentasi
 

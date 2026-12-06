@@ -4,32 +4,25 @@
 
 A Node.js library and command-line tool for TikTok. Retrieve media links, search for users, videos and live streams, and look up profiles, comments, feeds, playlists, collections, trending content and music.
 
-## What it can fetch
+## What it can do
 
 | Capability | Node.js API | CLI |
 | --- | --- | --- |
 | A single video or photo post | `Downloader` | `download` |
 | User profile | `StalkUser` | `stalk` |
 | User posts | `GetUserPosts` | `getuserposts` |
-| User liked videos | `GetUserLiked` | Unavailable |
+| User liked videos | `GetUserLiked` | `getuserliked` |
 | User reposts | `GetUserReposts` | `getuserreposts` |
 | Playlist contents by ID or URL | `Playlist` | `playlist` |
 | Collection contents by ID or URL | `Collection` | `collection` |
-| Video comments and their replies | `GetVideoComments` | `getvideocomments` |
+| Video comments | `GetVideoComments` | `getvideocomments` |
 | Music track details | `GetMusicDetail` | `getmusicdetail` |
 | Videos that use a track | `GetVideosByMusicId` | `getmusicvideos` |
 | Keyword search for accounts and videos | `Search` | `search user` / `search video` |
 | Keyword search for live streams | `Search` | `search live` |
-| Trending content and creators | `Trending` / `TrendingCreators` | `trending` |
-| A user's list of playlists | Unavailable | Unavailable |
-| Followers and following lists | Unavailable | Unavailable |
-| Related posts | Unavailable | Unavailable |
-| Hashtag details and posts under a hashtag | Unavailable | Unavailable |
-| Live room lookup by ID or broadcast link | Unavailable | Unavailable |
-| Batch live status and live audience rankings | Unavailable | Unavailable |
-| Douyin content | Unavailable | Unavailable |
+| Trending content and creators | `Trending` / `TrendingCreators` | `trending` / `trending --creators` |
 
-The CLI also saves the audio from a music page with `downloadmusic`. Search through the API or CLI, API access to liked videos, and CLI music downloads require a session cookie.
+`GetVideoComments` includes replies when TikTok sends them with the comments. Use `downloadmusic` to save audio from a music page.
 
 ## Install
 
@@ -73,7 +66,7 @@ tiktokdl --help
 tiktokdl getmusicdetail 6771810675950880769
 ```
 
-Search and `downloadmusic` require a TikTok session cookie. [Set up a cookie](docs/en/cli.md#session-cookies).
+Search, `getuserliked` and `downloadmusic` require a TikTok session cookie. [Set up a cookie](docs/en/cli.md#session-cookies).
 
 ## Documentation
 

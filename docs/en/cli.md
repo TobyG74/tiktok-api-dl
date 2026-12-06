@@ -26,6 +26,7 @@ Numbers in parentheses show defaults. Run `tiktokdl <command> --help` for short 
 | `search live <keyword>` | Search for live streams. Requires a cookie | `--page` (1), `--proxy` |
 | `stalk <username>` | Look up a profile | `--proxy` |
 | `getuserposts <username>` | List published posts | `--limit` (5), `--cookie`, `--proxy` |
+| `getuserliked <username>` | List liked videos. Requires a cookie | `--limit` (5), `--cookie`, `--proxy` |
 | `getuserreposts <username>` | List reposts | `--limit` (5), `--cookie`, `--proxy` |
 | `getvideocomments <videoUrl>` | Read video comments | `--limit` (10), `--proxy` |
 | `collection <idOrUrl>` | List collection items | `--page` (1), `--count` (5), `--proxy` |
@@ -41,8 +42,6 @@ Numbers in parentheses show defaults. Run `tiktokdl <command> --help` for short 
 
 On commands that support it, `--raw` prints the library's `result` as JSON. Progress messages can appear alongside the JSON. The download commands apply `--proxy` to metadata requests. The file transfer connects directly to the media URL.
 
-Use the Node.js API's `GetUserLiked` to retrieve liked videos. [API reference](api.md).
-
 ## Session cookies
 
 1. Sign in to TikTok in your browser.
@@ -54,17 +53,18 @@ tiktokdl cookie set "name=value; other=value"
 tiktokdl cookie delete
 ```
 
-`cookie set` saves the value to `~/.tiktok-api/cookies.json`. The CLI uses `TIKTOK_COOKIE` when the variable is set and otherwise reads the saved cookie. `getuserposts` and `getuserreposts` can override either source with `--cookie`. `cookie get` prints the saved value in plain text. Keep real cookies out of shared logs, screenshots and shell history. `cookie delete` clears the saved value. Clear `TIKTOK_COOKIE` separately if it is set.
+`cookie set` saves the value to `~/.tiktok-api/cookies.json`. The CLI uses `TIKTOK_COOKIE` when the variable is set and otherwise reads the saved cookie. `getuserposts`, `getuserliked` and `getuserreposts` can override either source with `--cookie`. `cookie get` prints the saved value in plain text. Keep real cookies out of shared logs, screenshots and shell history. `cookie delete` clears the saved value. Clear `TIKTOK_COOKIE` separately if it is set.
 
 ## Examples
 
-Replace `USERNAME` and `VIDEO_ID` with the parts of a real TikTok video URL. Set your cookie before using `downloadmusic` or `search`.
+Replace `USERNAME` and `VIDEO_ID` with the parts of a real TikTok video URL. Set your cookie before using `downloadmusic`, `getuserliked` or `search`.
 
 ```bash
 tiktokdl download "https://www.tiktok.com/@USERNAME/video/VIDEO_ID" --output ./downloads
 tiktokdl downloadmusic 6771810675950880769 --output ./downloads
 tiktokdl search video "call of duty" --page 2
 tiktokdl getuserposts tobz2k19 --limit 3
+tiktokdl getuserliked tobz2k19 --limit 3
 tiktokdl playlist 7511644672511626004 --page 2 --count 5
 tiktokdl getmusicvideos 6771810675950880769 --count 5 --raw
 tiktokdl trending --creators

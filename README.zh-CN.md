@@ -11,25 +11,18 @@
 | 单条视频或照片帖子 | `Downloader` | `download` |
 | 用户资料 | `StalkUser` | `stalk` |
 | 用户发布的内容 | `GetUserPosts` | `getuserposts` |
-| 用户点赞的视频 | `GetUserLiked` | 暂不支持 |
+| 用户点赞的视频 | `GetUserLiked` | `getuserliked` |
 | 用户转发的内容 | `GetUserReposts` | `getuserreposts` |
 | 通过 ID 或网址获取播放列表内容 | `Playlist` | `playlist` |
 | 通过 ID 或网址获取合集内容 | `Collection` | `collection` |
-| 视频评论及回复 | `GetVideoComments` | `getvideocomments` |
+| 视频评论 | `GetVideoComments` | `getvideocomments` |
 | 音乐详情 | `GetMusicDetail` | `getmusicdetail` |
 | 使用该音乐的视频 | `GetVideosByMusicId` | `getmusicvideos` |
 | 按关键词搜索用户和视频 | `Search` | `search user` / `search video` |
 | 按关键词搜索直播 | `Search` | `search live` |
-| 热门内容和创作者 | `Trending` / `TrendingCreators` | `trending` |
-| 用户创建的播放列表清单 | 暂不支持 | 暂不支持 |
-| 粉丝和关注列表 | 暂不支持 | 暂不支持 |
-| 相关帖子推荐 | 暂不支持 | 暂不支持 |
-| 话题详情和话题下的帖子 | 暂不支持 | 暂不支持 |
-| 通过房间 ID 或直播链接查询直播间 | 暂不支持 | 暂不支持 |
-| 批量查询开播状态和直播观众排名 | 暂不支持 | 暂不支持 |
-| 抖音内容 | 暂不支持 | 暂不支持 |
+| 热门内容和创作者 | `Trending` / `TrendingCreators` | `trending` / `trending --creators` |
 
-命令行还可通过 `downloadmusic` 保存音乐页面的音频。搜索、通过 API 查询点赞视频以及通过命令行下载音乐都需要会话 Cookie。
+TikTok 随评论返回回复时，`GetVideoComments` 会一并返回。使用 `downloadmusic` 可保存音乐页面的音频。
 
 ## 安装
 
@@ -73,7 +66,7 @@ tiktokdl --help
 tiktokdl getmusicdetail 6771810675950880769
 ```
 
-搜索和 `downloadmusic` 需要 TikTok 会话 Cookie。[设置会话 Cookie](docs/zh-CN/cli.md#会话-cookie)。
+搜索、`getuserliked` 和 `downloadmusic` 需要 TikTok 会话 Cookie。[设置会话 Cookie](docs/zh-CN/cli.md#会话-cookie)。
 
 ## 文档
 
