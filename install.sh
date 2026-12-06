@@ -16,9 +16,9 @@ if ! command -v node &> /dev/null; then
 fi
 
 # Check Node.js version
-NODE_VERSION=$(node -v | cut -d 'v' -f 2)
-if (( $(echo "$NODE_VERSION < 10" | bc -l) )); then
-    echo -e "${RED}Node.js version 10 or higher is required.${NC}"
+NODE_VERSION=$(node -p 'process.versions.node')
+if ! node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 22 || (major === 22 && minor >= 19) ? 0 : 1)'; then
+    echo -e "${RED}Node.js version 22.19.0 or higher is required.${NC}"
     echo "Current version: $NODE_VERSION"
     echo "Please upgrade Node.js and try again."
     exit 1
@@ -47,5 +47,7 @@ echo -e "\n2. Download TikTok video:"
 echo "   Tiktok.Downloader('https://vt.tiktok.com/xxxxxxxx', {"
 echo "     version: 'v1'"
 echo "   }).then((result) => console.log(result))"
-echo -e "\n3. For more examples and documentation, visit:"
-echo "   https://github.com/TobyG74/tiktok-api-dl#examples" 
+echo -e "\n3. Install Chromium for browser-backed requests:"
+echo "   npx playwright install chromium"
+echo -e "\n4. For more examples and documentation, visit:"
+echo "   https://github.com/TobyG74/tiktok-api-dl#readme"

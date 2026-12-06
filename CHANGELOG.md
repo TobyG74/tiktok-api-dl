@@ -2,6 +2,7 @@
 
 History of changes to the project.
 
+- [Version 1.4.0 - 06-12-2026](#version-140---06-12-2026)
 - [Version 1.3.8 - 28-04-2026](#version-138---28-04-2026)
 - [Version 1.3.7 - 27-10-2025](#version-137---27-10-2025)
 - [Version 1.3.6 - 17-09-2025](#version-136---17-09-2025)
@@ -44,6 +45,23 @@ History of changes to the project.
 - [Version 1.0.0b - 03-04-2023](#version-100b---03-04-2023)
 - [Version 1.0.0a - 25-03-2023](#version-100a---25-03-2023)
 - [Version 1.0.0 - 16-03-2023](#version-100---16-03-2023)
+
+## Version 1.4.0 - 06-12-2026
+
+### Changed
+
+- Organize the API and CLI by feature and centralize request, cookie, browser and pagination handling.
+- Run browser-backed requests through Playwright Chromium. Install it with `npx playwright install chromium`.
+- Build the package under `dist/` and require Node.js 22.19.0 or later. Import the package by name to use the public API.
+
+### Fixed
+
+- Improve music lookups, search and user feeds, including handling missing or empty TikTok responses.
+- Use strict TypeScript checks and separate offline tests from live smoke tests.
+
+### Documentation
+
+- Add a capability table and API, CLI and development guides in English, Indonesian and Simplified Chinese.
 
 ## Version 1.3.8 - 28-04-2026
 
