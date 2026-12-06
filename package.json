@@ -13,7 +13,10 @@
   "scripts": {
     "build": "tsc",
     "cli": "npm run build && node dist/cli/index.js",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "typecheck": "tsc --project tsconfig.test.json",
+    "test": "npm run typecheck && node -r ts-node/register --test --test-concurrency=4 \"test/offline/**/*.test.ts\"",
+    "test:live": "node -r ts-node/register --test test/live/tiktok-api.test.ts"
   },
   "bin": {
     "tiktokdl": "./dist/cli/index.js"
