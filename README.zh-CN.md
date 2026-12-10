@@ -78,4 +78,4 @@ tiktokdl getmusicdetail 6771810675950880769
 
 ## 项目
 
-[更新日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [许可证](LICENSE)
+[更新日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [Apache 2.0 许可证](LICENSE)

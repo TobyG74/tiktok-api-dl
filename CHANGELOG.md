@@ -2,6 +2,7 @@
 
 History of changes to the project.
 
+- [Unreleased](#unreleased)
 - [Version 1.4.0 - 06-12-2026](#version-140---06-12-2026)
 - [Version 1.3.8 - 28-04-2026](#version-138---28-04-2026)
 - [Version 1.3.7 - 27-10-2025](#version-137---27-10-2025)
@@ -45,6 +46,10 @@ History of changes to the project.
 - [Version 1.0.0b - 03-04-2023](#version-100b---03-04-2023)
 - [Version 1.0.0a - 25-03-2023](#version-100a---25-03-2023)
 - [Version 1.0.0 - 16-03-2023](#version-100---16-03-2023)
+
+## Unreleased
+
+- Align the npm license metadata with the repository's Apache-2.0 license file.
 
 ## Version 1.4.0 - 06-12-2026
 

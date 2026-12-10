@@ -78,4 +78,4 @@ Pencarian, `getuserliked`, dan `downloadmusic` memerlukan cookie sesi TikTok. [C
 
 ## Proyek
 
-[Catatan perubahan](CHANGELOG.md) · [Kontribusi](CONTRIBUTING.md) · [Kode etik](CODE_OF_CONDUCT.md) · [Lisensi](LICENSE)
+[Catatan perubahan](CHANGELOG.md) · [Kontribusi](CONTRIBUTING.md) · [Kode etik](CODE_OF_CONDUCT.md) · [Lisensi Apache 2.0](LICENSE)
