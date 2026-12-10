@@ -35,7 +35,7 @@
     "tiktok-stalk"
   ],
   "author": "Tobz",
-  "license": "ISC",
+  "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/TobyG74/tiktok-api-dl/issues"
   },
